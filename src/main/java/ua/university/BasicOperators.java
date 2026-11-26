@@ -15,7 +15,9 @@ public class BasicOperators {
      * @return double array where [0] is the sum and [1] is the average
      */
     public static double[] sumAndAverage(int a, int b, int c) {
-        return null;
+        double sum = (double) a + b + c;
+        double average = sum / 3.0;
+        return new double[]{sum, average};
     }
 
     /**
@@ -27,44 +29,61 @@ public class BasicOperators {
      * @return the largest of the three values
      */
     public static int maxOfThree(int a, int b, int c) {
-        return 0;
+        int max = a;
+        if (b > max) {
+            max = b;
+        }
+        if (c > max) {
+            max = c;
+        }
+        return max;
     }
 
     /**
      * Returns the corresponding grade letter for a given numeric score.
-     * <p>
-     * The grading scale is as follows:
-     * <ul>
-     *     <li>90-100: 'A'</li>
-     *     <li>80-89:  'B'</li>
-     *     <li>70-79:  'C'</li>
-     *     <li>60-69:  'D'</li>
-     *     <li>50-59:  'E'</li>
-     *     <li>0-49:   'F'</li>
-     * </ul>
      *
      * @param score the numeric score, expected to be between 0 and 100 inclusive
      * @return the grade letter corresponding to the given score
      * @throws IllegalArgumentException if {@code score} is less than 0 or greater than 100
      */
     public static char gradeFromScore(int score) {
-        return '0';
+        if (score < 0 || score > 100) {
+            throw new IllegalArgumentException("score must be between 0 and 100, got: " + score);
+        }
+        if (score >= 90) {
+            return 'A';
+        } else if (score >= 80) {
+            return 'B';
+        } else if (score >= 70) {
+            return 'C';
+        } else if (score >= 60) {
+            return 'D';
+        } else if (score >= 50) {
+            return 'E';
+        } else {
+            return 'F';
+        }
     }
 
     /**
      * Returns the English name of the day of the week for a number 1-7,
      * where 1 is Monday and 7 is Sunday.
-     * <p>
-     * Returned values are exactly:
-     * {@code "Monday"}, {@code "Tuesday"}, {@code "Wednesday"},
-     * {@code "Thursday"}, {@code "Friday"}, {@code "Saturday"}, {@code "Sunday"}.
      *
      * @param day the day number, from 1 (Monday) to 7 (Sunday)
      * @return the English name of the day
      * @throws IllegalArgumentException if {@code day} is less than 1 or greater than 7
      */
     public static String dayOfWeek(int day) {
-        return null;
+        return switch (day) {
+            case 1 -> "Monday";
+            case 2 -> "Tuesday";
+            case 3 -> "Wednesday";
+            case 4 -> "Thursday";
+            case 5 -> "Friday";
+            case 6 -> "Saturday";
+            case 7 -> "Sunday";
+            default -> throw new IllegalArgumentException("day must be between 1 and 7, got: " + day);
+        };
     }
 
     /**
@@ -75,7 +94,14 @@ public class BasicOperators {
      * @throws IllegalArgumentException if {@code n} is negative
      */
     public static int[] countdown(int n) {
-        return null;
+        if (n < 0) {
+            throw new IllegalArgumentException("n must be >= 0, got: " + n);
+        }
+        int[] result = new int[n];
+        for (int i = 0; i < n; i++) {
+            result[i] = n - i;
+        }
+        return result;
     }
 
     /**
@@ -86,7 +112,14 @@ public class BasicOperators {
      * @throws IllegalArgumentException if {@code n} is negative
      */
     public static long factorial(int n) {
-        return 0;
+        if (n < 0) {
+            throw new IllegalArgumentException("n must be >= 0, got: " + n);
+        }
+        long result = 1;
+        for (int i = 2; i <= n; i++) {
+            result *= i;
+        }
+        return result;
     }
 
     /**
@@ -98,7 +131,14 @@ public class BasicOperators {
      * @throws IllegalArgumentException if {@code arr} is null
      */
     public static int[] reverseArray(int[] arr) {
-        return null;
+        if (arr == null) {
+            throw new IllegalArgumentException("arr must not be null");
+        }
+        int[] reversed = new int[arr.length];
+        for (int i = 0; i < arr.length; i++) {
+            reversed[i] = arr[arr.length - 1 - i];
+        }
+        return reversed;
     }
 
     /**
@@ -109,21 +149,33 @@ public class BasicOperators {
      * @throws IllegalArgumentException if {@code matrix} is null
      */
     public static int sumMatrix(int[][] matrix) {
-        return 0;
+        if (matrix == null) {
+            throw new IllegalArgumentException("matrix must not be null");
+        }
+        int sum = 0;
+        for (int[] row : matrix) {
+            if (row != null) {
+                for (int value : row) {
+                    sum += value;
+                }
+            }
+        }
+        return sum;
     }
 
     /**
      * Checks if a string is a palindrome.
-     * <p>
-     * Comparison is case-sensitive and takes every character into account,
-     * including spaces and punctuation.
      *
      * @param s the string to check; must not be null
      * @return {@code true} if {@code s} reads the same forwards and backwards
      * @throws IllegalArgumentException if {@code s} is null
      */
     public static boolean isPalindrome(String s) {
-        return false;
+        if (s == null) {
+            throw new IllegalArgumentException("s must not be null");
+        }
+        String reversed = new StringBuilder(s).reverse().toString();
+        return s.equals(reversed);
     }
 
     /**
@@ -134,20 +186,40 @@ public class BasicOperators {
      * @throws IllegalArgumentException if {@code arr} is null or empty
      */
     public static int[] findMinMax(int[] arr) {
-        return null;
+        if (arr == null || arr.length == 0) {
+            throw new IllegalArgumentException("arr must not be null or empty");
+        }
+        int min = arr[0];
+        int max = arr[0];
+        for (int i = 1; i < arr.length; i++) {
+            if (arr[i] < min) {
+                min = arr[i];
+            }
+            if (arr[i] > max) {
+                max = arr[i];
+            }
+        }
+        return new int[]{min, max};
     }
 
     /**
      * Returns an n x n multiplication table.
-     * <p>
-     * The element at row i and column j holds the product (i + 1) * (j + 1).
      *
      * @param n the size of the table
      * @return a matrix of n rows by n columns
      * @throws IllegalArgumentException if {@code n} is less than 1
      */
     public static int[][] multiplicationTable(int n) {
-        return null;
+        if (n < 1) {
+            throw new IllegalArgumentException("n must be >= 1, got: " + n);
+        }
+        int[][] table = new int[n][n];
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                table[i][j] = (i + 1) * (j + 1);
+            }
+        }
+        return table;
     }
 
     /**
@@ -158,7 +230,15 @@ public class BasicOperators {
      *         an empty array if {@code n} is less than 2
      */
     public static int[] evenNumbersUpToN(int n) {
-        return null;
+        if (n < 2) {
+            return new int[0];
+        }
+        int count = n / 2;
+        int[] evens = new int[count];
+        for (int i = 0; i < count; i++) {
+            evens[i] = (i + 1) * 2;
+        }
+        return evens;
     }
 
     /**
@@ -169,21 +249,36 @@ public class BasicOperators {
      *         {@code false} for any {@code n} less than 2
      */
     public static boolean isPrime(int n) {
-        return false;
+        if (n < 2) {
+            return false;
+        }
+        for (int i = 2; i * i <= n; i++) {
+            if (n % i == 0) {
+                return false;
+            }
+        }
+        return true;
     }
 
     /**
      * Counts vowels in a string.
-     * <p>
-     * Only the Latin vowels a, e, i, o, u are counted, in both lower
-     * and upper case. The letter y is not counted.
      *
      * @param s the string to scan; must not be null
      * @return the number of vowels found
      * @throws IllegalArgumentException if {@code s} is null
      */
     public static int countVowels(String s) {
-        return 0;
+        if (s == null) {
+            throw new IllegalArgumentException("s must not be null");
+        }
+        String vowels = "aeiouAEIOU";
+        int count = 0;
+        for (int i = 0; i < s.length(); i++) {
+            if (vowels.indexOf(s.charAt(i)) != -1) {
+                count++;
+            }
+        }
+        return count;
     }
 
     /**
@@ -195,7 +290,20 @@ public class BasicOperators {
      * @throws IllegalArgumentException if {@code n} is negative
      */
     public static int[] fibonacci(int n) {
-        return null;
+        if (n < 0) {
+            throw new IllegalArgumentException("n must be >= 0, got: " + n);
+        }
+        int[] fib = new int[n];
+        if (n >= 1) {
+            fib[0] = 0;
+        }
+        if (n >= 2) {
+            fib[1] = 1;
+        }
+        for (int i = 2; i < n; i++) {
+            fib[i] = fib[i - 1] + fib[i - 2];
+        }
+        return fib;
     }
 
     /**
@@ -207,7 +315,21 @@ public class BasicOperators {
      * @throws IllegalArgumentException if {@code matrix} is null
      */
     public static int[][] transpose(int[][] matrix) {
-        return null;
+        if (matrix == null) {
+            throw new IllegalArgumentException("matrix must not be null");
+        }
+        if (matrix.length == 0) {
+            return new int[0][0];
+        }
+        int rows = matrix.length;
+        int cols = matrix[0].length;
+        int[][] transposed = new int[cols][rows];
+        for (int i = 0; i < rows; i++) {
+            for (int j = 0; j < cols; j++) {
+                transposed[j][i] = matrix[i][j];
+            }
+        }
+        return transposed;
     }
 
     /**
@@ -219,6 +341,22 @@ public class BasicOperators {
      * @throws IllegalArgumentException if {@code arr} is null
      */
     public static int[] sortArray(int[] arr) {
-        return null;
+        if (arr == null) {
+            throw new IllegalArgumentException("arr must not be null");
+        }
+        int[] sorted = new int[arr.length];
+        for (int i = 0; i < arr.length; i++) {
+            sorted[i] = arr[i];
+        }
+        for (int i = 0; i < sorted.length - 1; i++) {
+            for (int j = 0; j < sorted.length - 1 - i; j++) {
+                if (sorted[j] > sorted[j + 1]) {
+                    int temp = sorted[j];
+                    sorted[j] = sorted[j + 1];
+                    sorted[j + 1] = temp;
+                }
+            }
+        }
+        return sorted;
     }
 }
